@@ -1,0 +1,28 @@
+# Recipe for the integration branch of ZAK0LA/home-assistant-simple-tabs.
+# Read top to bottom by integration.sh. Full-line comments only (start with #).
+#
+#   merge   <ref> <upstream PR number or -> [notes]   git merge --no-ff
+#   patch   <file in this repo> [notes]               git am -3, re-exported afterwards
+#   version <suffix>                                  CARD_VERSION and package.json = <upstream version>-<suffix>.<N>
+#   build   <path to add> <command...>                run command, commit changes under path (git add -f)
+
+repo      /workspaces/home-assistant-simple-tabs-integration
+branch    integration
+base      upstream/main
+upstream  agoberg85/home-assistant-simple-tabs
+
+# op     ref / file                                       PR     notes
+merge    origin/fix/46-instant-tab-switch                 54
+merge    origin/feature/49-tab-width-icon-height          55
+merge    origin/feature/48-show-arrows                    56     conflicts with 49 (_getCssOption)
+merge    origin/feature/47-align-active-tab               57     needs 48, conflicts with 46
+patch    patches/card/0001-version-banner.patch                  fork only, needed by 'version'
+
+version  zak
+build    dist/simple-tabs.js  npm run build
+
+# Left out on purpose:
+#   (none)
+#
+# Accepted upstream (move the line here with the date):
+#   (none yet)
