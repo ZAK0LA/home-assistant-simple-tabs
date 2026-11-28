@@ -149,7 +149,8 @@ step_patch() {
   local file=$1
   [[ -f $META_DIR/$file ]] || die "no patch $file"
   info "patch $file"
-  if ! g am -3 "$META_DIR/$file"; then
+  # --keep-cr: rollup.config.js has CRLF line endings, a stripped patch would not apply
+  if ! g am -3 --keep-cr "$META_DIR/$file"; then
     stage_resolved || return 1
     GIT_EDITOR=true g am --continue || return 1
   fi

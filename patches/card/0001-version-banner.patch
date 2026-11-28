@@ -11,10 +11,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 8 insertions(+)
 
 diff --git a/src/simple-tabs.ts b/src/simple-tabs.ts
-index 3048b80..81937ff 100644
+index fdb019c..0e0ef70 100644
 --- a/src/simple-tabs.ts
 +++ b/src/simple-tabs.ts
-@@ -1488,6 +1488,14 @@ export class SimpleTabs extends LitElement {
+@@ -1675,6 +1675,14 @@ export class SimpleTabs extends LitElement {
    `;
  }
  

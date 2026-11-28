@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ZAK0LA <jaroslaw.zakolski@gmail.com>
+Date: Sat, 28 Nov 2026 23:49:30 +0000
+Subject: [PATCH] integration: no arrow transition when animations are off (#46
+ + #48)
+
+Fork only: joins the no-animations class from #46 with the overflow arrows from #48.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/simple-tabs.ts | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/simple-tabs.ts b/src/simple-tabs.ts
+index 89b980c..90dc920 100644
+--- a/src/simple-tabs.ts
++++ b/src/simple-tabs.ts
+@@ -1442,6 +1442,9 @@ export class SimpleTabs extends LitElement {
+       opacity: 1;
+       visibility: visible;
+     }
++    .card-container.no-animations .scroll-arrow {
++      transition: none;
++    }
+ 
+     .tabs-scroll.dragging { cursor: grabbing; }
+     .tabs-scroll.dragging .tab-button { pointer-events: none; }

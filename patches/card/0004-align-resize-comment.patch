@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ZAK0LA <jaroslaw.zakolski@gmail.com>
+Date: Sat, 28 Nov 2026 23:49:30 +0000
+Subject: [PATCH] integration: align_active_tab resize comment for instant mode
+ (#46 + #47)
+
+Fork only: with #46 the scroll is smooth only while animations are on.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/simple-tabs.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/simple-tabs.ts b/src/simple-tabs.ts
+index 35631f6..fdb019c 100644
+--- a/src/simple-tabs.ts
++++ b/src/simple-tabs.ts
+@@ -974,7 +974,7 @@ export class SimpleTabs extends LitElement {
+ 
+   private _handleTabBarResize(): void {
+     if (this._config?.align_active_tab) {
+-      // Same (smooth) scroll as on tab change, so a strip resize caused by a tab change,
++      // Smooth (if animations are on) so a strip resize caused by a tab change,
+       // e.g. with hide_inactive_tab_titles, does not cut the running scroll short.
+       this._scrollToActiveTab();
+     }

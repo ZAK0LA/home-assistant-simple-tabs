@@ -12,10 +12,13 @@ base      upstream/main
 upstream  agoberg85/home-assistant-simple-tabs
 
 # op     ref / file                                       PR     notes
+patch    patches/card/0002-rollup-ts-include.patch               fork only: upstream build broken since 2026-11-17 (picomatch 2.3.2)
 merge    origin/fix/46-instant-tab-switch                 54
 merge    origin/feature/49-tab-width-icon-height          55
 merge    origin/feature/48-show-arrows                    56     conflicts with 49 (_getCssOption)
+patch    patches/card/0003-no-animations-scroll-arrows.patch     46 + 48
 merge    origin/feature/47-align-active-tab               57     needs 48, conflicts with 46
+patch    patches/card/0004-align-resize-comment.patch            46 + 47
 patch    patches/card/0001-version-banner.patch                  fork only, needed by 'version'
 
 version  zak

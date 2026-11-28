@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ZAK0LA <jaroslaw.zakolski@gmail.com>
+Date: Sat, 28 Nov 2026 23:49:40 +0000
+Subject: [PATCH] build: give rpt2 an explicit include so .ts files are
+ compiled
+
+With picomatch 2.3.2 (pulled in by rollup-plugin-typescript2) the default include '**/*.ts+(|x)' no longer matches, so rollup gets raw TypeScript and fails with 'Unexpected token'. Upstream CI fails the same way since 2026-11-17. Fork only until upstream fixes it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ rollup.config.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/rollup.config.js b/rollup.config.js
+index ded315e..b8f202d 100644
+--- a/rollup.config.js
++++ b/rollup.config.js
+@@ -19,7 +19,7 @@ export default {
+   plugins: [
+     nodeResolve(),
+     commonjs(),
+-    typescript(),
++    typescript({ include: ['src/**/*.ts'] }),
+     dev && serve({
+       contentBase: '.',
+       host: '0.0.0.0',
