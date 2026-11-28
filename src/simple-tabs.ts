@@ -1442,6 +1442,9 @@ export class SimpleTabs extends LitElement {
       opacity: 1;
       visibility: visible;
     }
+    .card-container.no-animations .scroll-arrow {
+      transition: none;
+    }
 
     .tabs-scroll.dragging { cursor: grabbing; }
     .tabs-scroll.dragging .tab-button { pointer-events: none; }
