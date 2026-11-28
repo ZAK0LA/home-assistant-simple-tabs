@@ -19,7 +19,7 @@ export default {
   plugins: [
     nodeResolve(),
     commonjs(),
-    typescript(),
+    typescript({ include: ['src/**/*.ts'] }),
     dev && serve({
       contentBase: '.',
       host: '0.0.0.0',
