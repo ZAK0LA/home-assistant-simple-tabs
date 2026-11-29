@@ -1,0 +1,88 @@
+# Dashboards used for the screenshots in VISION.md (storage-mode dashboards, raw configuration).
+# Screen: 480 x 480 CSS pixels (Sonoff NSPanel Pro).
+vision-tab-width:
+  title: 'Simple Tabs: #49 tab_width, icon_height'
+  views:
+  - title: Tabs
+    path: tabs
+    type: panel
+    cards:
+    - type: custom:simple-tabs
+      hide_inactive_tab_titles: true
+      tab_width: 300px
+      icon_height: 32px
+      tabs: &id001
+      - title: Home
+        icon: mdi:home
+        card:
+          type: markdown
+          content: Content of the home tab.
+      - title: Living room
+        icon: mdi:sofa
+        card:
+          type: markdown
+          content: Content of the living room tab.
+      - title: Kitchen
+        icon: mdi:fridge
+        card:
+          type: markdown
+          content: Content of the kitchen tab.
+      - title: Bedroom
+        icon: mdi:bed
+        card:
+          type: markdown
+          content: Content of the bedroom tab.
+      - title: Bathroom
+        icon: mdi:shower
+        card:
+          type: markdown
+          content: Content of the bathroom tab.
+      - title: Garden
+        icon: mdi:flower
+        card:
+          type: markdown
+          content: Content of the garden tab.
+      - title: Garage
+        icon: mdi:garage
+        card:
+          type: markdown
+          content: Content of the garage tab.
+      - title: Office
+        icon: mdi:desk
+        card:
+          type: markdown
+          content: Content of the office tab.
+      - title: Energy
+        icon: mdi:lightning-bolt
+        card:
+          type: markdown
+          content: Content of the energy tab.
+vision-arrows:
+  title: 'Simple Tabs: #48 show_arrows'
+  views:
+  - title: Tabs
+    path: tabs
+    type: panel
+    cards:
+    - type: custom:simple-tabs
+      hide_inactive_tab_titles: true
+      tab_width: 300px
+      icon_height: 32px
+      show_arrows: true
+      tabs: *id001
+vision-align:
+  title: 'Simple Tabs: #47 align_active_tab'
+  views:
+  - title: Tabs
+    path: tabs
+    type: panel
+    cards:
+    - type: custom:simple-tabs
+      hide_inactive_tab_titles: true
+      tab_width: 300px
+      icon_height: 32px
+      show_arrows: true
+      align_active_tab: true
+      tabs_alignment: center
+      swipe_animation: false
+      tabs: *id001

@@ -8,6 +8,8 @@ bo jest domyślną gałęzią forka) oraz skrypt, który ją według niego skła
   jak `0001-version-banner.patch`, dodają `CARD_VERSION` i baner w konsoli przeglądarki).
 - `rerere/card/`: wyeksportowane rozwiązania konfliktów z `.git/rr-cache`.
 - `testha/`: skrypty testowego Home Assistant w codespace (bez tokenów i `.storage`).
+- `VISION.md` + `vision/`: opis całości dla maintainera (po angielsku), zrzuty 480 × 480 z `testha/vision.py`
+  i konfiguracja dashboardów. Link w zgłoszeniach i PR-ach: `.../blob/integration-meta/VISION.md`.
 - `integration.sh`: skrypt. Nigdy nic nie wypycha.
 
 ## Układ katalogów
