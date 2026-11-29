@@ -902,23 +902,14 @@ export class SimpleTabs extends LitElement {
     const tabsContainer = this._tabsEl;
     const activeButton = this.shadowRoot?.querySelector('.tab-button.active');
     if (tabsContainer && activeButton) {
+      if (this._config?.align_active_tab) {
+        this._scrollToAlignedTab(tabsContainer, activeButton as HTMLElement, smooth);
+        return;
+      }
+      this._clearAlignSpacing(tabsContainer);
       const containerRect = tabsContainer.getBoundingClientRect();
       const buttonRect = activeButton.getBoundingClientRect();
-      const buttonLeft = buttonRect.left - containerRect.left + tabsContainer.scrollLeft;
-      let scrollLeft = buttonLeft - containerRect.width / 2 + buttonRect.width / 2;
-
-      if (this._config?.align_active_tab) {
-        // Keep the active tab at the configured position of the visible bar.
-        // The browser clamps scrollLeft, so the strip stops moving at either end.
-        const alignment = this._getConfigValue(this._config.tabs_alignment, this._config.alignment) || 'center';
-        const inset = this._getArrowInset();
-        if (alignment === 'start') {
-          scrollLeft = buttonLeft - inset;
-        } else if (alignment === 'end') {
-          scrollLeft = buttonLeft + buttonRect.width - tabsContainer.clientWidth + inset;
-        }
-      }
-
+      const scrollLeft = buttonRect.left - containerRect.left + tabsContainer.scrollLeft - containerRect.width / 2 + buttonRect.width / 2;
       tabsContainer.scrollTo({
         left: scrollLeft,
         behavior: smooth ? 'smooth' : 'auto'
@@ -927,6 +918,57 @@ export class SimpleTabs extends LitElement {
   }
 
 
+
+  /**
+   * align_active_tab: keep the active tab at the tabs_alignment position of the bar,
+   * also for the first and last tabs and when all tabs fit. Empty space before/after
+   * the strip lets it scroll that far. The space is sized for the active tab, so
+   * dragging the bar cannot move the strip further away than that.
+   */
+  private _scrollToAlignedTab(tabsContainer: HTMLElement, activeButton: HTMLElement, smooth: boolean): void {
+    const strip = tabsContainer.querySelector<HTMLElement>('.tabs');
+    const barWidth = tabsContainer.clientWidth;
+    if (!strip || barWidth <= 0) return;
+
+    const stripRect = strip.getBoundingClientRect();
+    const buttonRect = activeButton.getBoundingClientRect();
+    const activeOffset = buttonRect.left - stripRect.left;
+    const alignment = this._getConfigValue(this._config.tabs_alignment, this._config.alignment) || 'center';
+    const inset = this._getArrowInset();
+    let target = (barWidth - buttonRect.width) / 2;
+    if (alignment === 'start') {
+      target = inset;
+    } else if (alignment === 'end') {
+      target = barWidth - inset - buttonRect.width;
+    }
+
+    const previousStart = parseFloat(strip.style.marginLeft) || 0;
+    const start = Math.max(0, Math.ceil(target - activeOffset));
+    const end = Math.max(0, Math.ceil(barWidth - target - (stripRect.width - activeOffset)));
+    strip.style.marginLeft = `${start}px`;
+    strip.style.marginRight = `${end}px`;
+    if (start !== previousStart) {
+      // Keep the strip in place on screen while the space before it changes.
+      tabsContainer.scrollTo({ left: tabsContainer.scrollLeft + start - previousStart, behavior: 'instant' });
+    }
+
+    const stripLeft = strip.getBoundingClientRect().left - tabsContainer.getBoundingClientRect().left + tabsContainer.scrollLeft;
+    // 'auto' would fall back to the CSS scroll-behavior (smooth), so use 'instant'
+    // whenever the move should not be animated.
+    const animate = smooth && this._hasAnimatedTransitionsEnabled();
+    tabsContainer.scrollTo({
+      left: stripLeft + activeOffset - target,
+      behavior: animate ? 'smooth' : 'instant'
+    });
+  }
+
+  private _clearAlignSpacing(tabsContainer: HTMLElement): void {
+    const strip = tabsContainer.querySelector<HTMLElement>('.tabs');
+    if (strip && (strip.style.marginLeft || strip.style.marginRight)) {
+      strip.style.marginLeft = '';
+      strip.style.marginRight = '';
+    }
+  }
 
   /** Width reserved for an overflow arrow, so an aligned active tab is not covered by it. */
   private _getArrowInset(): number {
@@ -969,7 +1011,7 @@ export class SimpleTabs extends LitElement {
 
   private _handleTabBarResize(): void {
     if (this._config?.align_active_tab) {
-      // Same (smooth) scroll as on tab change, so a strip resize caused by a tab change,
+      // Smooth (if animations are on) so a strip resize caused by a tab change,
       // e.g. with hide_inactive_tab_titles, does not cut the running scroll short.
       this._scrollToActiveTab();
     }
@@ -1272,7 +1314,7 @@ export class SimpleTabs extends LitElement {
 
     const tabsSection = html`
       <div class="tabs-row ${alignmentClass}">
-        <div class="tabs-viewport">
+        <div class="tabs-viewport ${this._config.align_active_tab ? 'align-active' : ''}">
           <div class="tabs-scroll" @mousedown=${this._handleDragStart} @scroll=${this._scheduleScrollIndicatorUpdate}>
             <div class="tabs-container">
               <div class="tabs" role="tablist">
@@ -1396,6 +1438,11 @@ export class SimpleTabs extends LitElement {
       border-radius: var(--simple-tabs-buttons-rounding, 0);
       padding: var(--simple-tabs-buttons-padding, 1px 2px);
       transform: translate3d(0,0,0);
+    }
+
+    /* align_active_tab: the bar spans the card, the active tab keeps its position in it */
+    .tabs-viewport.align-active {
+      width: 100%;
     }
 
     .tabs-scroll {
