@@ -1,0 +1,57 @@
+# Test cases: one dashboard view per case, same tabs everywhere (see ha.py TABS).
+# card: options added to the simple-tabs card.
+# click: 1-based tab to click before the screenshot; delay_ms: wait after the click
+# (short delay = catch a running animation).
+cases:
+  - id: default
+    title: Default
+    card: {}
+
+  - id: instant-46
+    title: "#46 animations off"
+    card:
+      swipe_animation: false
+    click: 7
+    delay_ms: 60
+
+  - id: animated-46
+    title: "#46 animations on (reference)"
+    card: {}
+    click: 7
+    delay_ms: 60
+
+  - id: width-49
+    title: "#49 tab_width / icon_height"
+    card:
+      tab_width: 100px
+      icon_height: 28px
+
+  - id: width-hidden-49
+    title: "#49 with hide_inactive_tab_titles"
+    card:
+      tab_width: 100px
+      icon_height: 28px
+      hide_inactive_tab_titles: true
+    click: 3
+
+  - id: arrows-48
+    title: "#48 show_arrows"
+    card:
+      show_arrows: true
+    click: 4
+
+  - id: align-start-47
+    title: "#47 align_active_tab start"
+    card:
+      align_active_tab: true
+      tabs_alignment: start
+      show_arrows: true
+    click: 5
+
+  - id: align-end-47
+    title: "#47 align_active_tab end"
+    card:
+      align_active_tab: true
+      tabs_alignment: end
+      show_arrows: true
+    click: 5

@@ -1,0 +1,42 @@
+# Test Home Assistant for the simple-tabs card. Copied to $HA_TEST_DIR/config by setup.sh.
+# Only the integrations the card needs, so it runs with --skip-pip.
+homeassistant:
+  name: Simple Tabs Test
+  unit_system: metric
+  time_zone: Europe/Warsaw
+  country: PL
+  latitude: 52.23
+  longitude: 21.01
+  elevation: 100
+
+http:
+  server_port: 8123
+  # Codespaces port forwarding reaches HA from localhost with X-Forwarded-For;
+  # without this HA answers 400 on https://<codespace>-8123.app.github.dev
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 127.0.0.1
+    - ::1
+
+frontend:
+api:
+config:
+onboarding:
+lovelace:
+person:
+logger:
+  default: warning
+
+input_boolean:
+  test_toggle:
+    name: Test toggle
+    icon: mdi:toggle-switch
+
+input_select:
+  test_mode:
+    name: Test mode
+    options:
+      - home
+      - away
+      - night
+    icon: mdi:home-switch

@@ -4,7 +4,7 @@ Date: Sat, 28 Nov 2026 23:49:40 +0000
 Subject: [PATCH] build: give rpt2 an explicit include so .ts files are
  compiled
 
-With picomatch 2.3.2 (pulled in by rollup-plugin-typescript2) the default include '**/*.ts+(|x)' no longer matches, so rollup gets raw TypeScript and fails with 'Unexpected token'. Upstream CI fails the same way since 2026-11-17. Fork only until upstream fixes it.
+With picomatch 2.3.2 (pulled in by rollup-plugin-typescript2) the default include '**/*.ts+(|x)' no longer matches, so rollup gets raw TypeScript and fails with 'Unexpected token'. Upstream Build Check has failed since 2026-04-20 (picomatch 2.3.2 was released 2026-03-23). Fork only until upstream fixes it.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
