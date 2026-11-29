@@ -1723,7 +1723,7 @@ export class SimpleTabs extends LitElement {
 }
 
 // Fork only (ZAK0LA integration branch): shows which build is installed.
-const CARD_VERSION = '1.6.0';
+const CARD_VERSION = '1.6.0-zak.2';
 console.info(
   `%c SIMPLE-TABS %c ${CARD_VERSION} `,
   'color: white; background: #03a9f4; font-weight: 700;',
