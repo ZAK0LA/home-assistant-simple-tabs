@@ -192,6 +192,7 @@ Each entry in the `tabs` list is an object with the following properties:
 | `badge_templates` | list | Optional | List of Jinja templates. If any evaluate truthy, the badge is shown. |
 | `badge_display` | string | Optional | Badge display mode: `dot`, `count`, or `exclamation`. |
 | `id`| string | Optional | ID of tab, for deeplinking | none |
+| `active_tap_action` | action | Optional | A Home Assistant action that runs when the tab is tapped while it is already active. See [Active Tab Action](#active-tab-action). |
 
 
 *Either `title` or `icon` should be defined.
@@ -360,6 +361,28 @@ auto_select:
         attribute: last_transition
         state: finished
 ```
+
+### Active Tab Action
+
+Tapping the active tab does nothing by default. Set `active_tap_action` on a tab to run a standard Home Assistant action instead (`more-info`, `navigate`, `url`, `perform-action`, `fire-dom-event`, ...), for example a help popup for that tab. Swiping and tab changes from `default_tab`, `auto_select` or deep links never run it.
+
+```yaml
+tabs:
+  - title: Heating
+    icon: mdi:radiator
+    active_tap_action:
+      action: fire-dom-event
+      browser_mod:
+        service: browser_mod.popup
+        data:
+          title: Help
+          content: Tap a room to change its target temperature.
+    card:
+      type: thermostat
+      entity: climate.living_room
+```
+
+The `fire-dom-event` popup needs [browser_mod](https://github.com/thomasloven/hass-browser_mod).
 
 ### Deep Linking
 

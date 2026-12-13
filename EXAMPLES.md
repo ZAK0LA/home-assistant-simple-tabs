@@ -191,6 +191,32 @@ tabs:
       content: Morning routine info
 ```
 
+## Help Popup On The Active Tab
+
+Tap the active tab again to open a browser_mod popup.
+
+```yaml
+type: custom:simple-tabs
+tabs:
+  - title: Heating
+    icon: mdi:radiator
+    active_tap_action:
+      action: fire-dom-event
+      browser_mod:
+        service: browser_mod.popup
+        data:
+          title: Help
+          content: Tap a room to change its target temperature.
+    card:
+      type: thermostat
+      entity: climate.living_room
+  - title: Lights
+    icon: mdi:lightbulb
+    card:
+      type: light
+      entity: light.living_room
+```
+
 ## Full Example
 
 ```yaml
