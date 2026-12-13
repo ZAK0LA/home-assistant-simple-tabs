@@ -326,6 +326,20 @@ export class SimpleTabsEditor extends LitElement {
     this._setBadgeConfig(tabIndex, { badge_templates: badgeTemplates });
   }
 
+  private _handleActiveTapActionChange(ev: CustomEvent, tabIndex: number): void {
+    if (!this._config) return;
+    const value = ev.detail?.value;
+    const newTabs = [...this._config.tabs];
+    const tab = { ...newTabs[tabIndex] };
+    if (value && typeof value === 'object' && Object.keys(value).length > 0) {
+      tab.active_tap_action = value;
+    } else {
+      delete tab.active_tap_action;
+    }
+    newTabs[tabIndex] = tab;
+    this._valueChanged({ ...this._config, tabs: newTabs });
+  }
+
   private _handleBadgeDisplayChange(ev: Event, tabIndex: number): void {
     const target = ev.target as HTMLSelectElement;
     this._setBadgeConfig(tabIndex, { badge_display: target.value as BadgeDisplay });
@@ -670,6 +684,14 @@ export class SimpleTabsEditor extends LitElement {
                             @input=${(e: Event) => this._handleTabChange(e, index)}
                         ></ha-input>
                     </div>
+                    <ha-selector
+                        class="active-tap-action"
+                        .hass=${this.hass}
+                        .label=${'Action when tapping the active tab'}
+                        .selector=${{ ui_action: {} }}
+                        .value=${tab.active_tap_action}
+                        @value-changed=${(e: CustomEvent) => this._handleActiveTapActionChange(e, index)}
+                    ></ha-selector>
                     <div class="badge-settings">
                       <div class="badge-settings-header">
                         <h3>Badge</h3>
@@ -893,6 +915,10 @@ export class SimpleTabsEditor extends LitElement {
       gap: 16px;
       overflow: auto;
       margin: 16px;
+    }
+    .active-tap-action {
+      display: block;
+      margin-bottom: 16px;
     }
     .badge-settings {
       display: grid;

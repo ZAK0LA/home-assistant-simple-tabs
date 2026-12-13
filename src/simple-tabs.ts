@@ -3,6 +3,7 @@ import { LitElement, html, css, TemplateResult, PropertyValues } from 'lit';
 import { customElement, property, state, query } from 'lit/decorators.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import type {
+  ActionConfig,
   HomeAssistant,
   LovelaceCard,
   LovelaceCardConfig,
@@ -31,6 +32,7 @@ interface TabConfigBase {
   badge_templates?: string[];
   badge_display?: BadgeDisplay;
   conditions?: Condition[];
+  active_tap_action?: ActionConfig;
 }
 
 // Legacy format: single card (backward compatible)
@@ -1101,7 +1103,10 @@ export class SimpleTabs extends LitElement {
   };
 
   private _selectTab(index: number, userInitiated = false, trigger: 'swipe' | 'click' | 'programmatic' = 'programmatic'): void {
-    if (index === this._selectedTabIndex) return;
+    if (index === this._selectedTabIndex) {
+      if (trigger === 'click') this._runActiveTapAction(index);
+      return;
+    }
 
     if (trigger !== 'programmatic' && this._shouldAnimateTransitions(trigger)) {
       // Calculate direction
@@ -1129,6 +1134,18 @@ export class SimpleTabs extends LitElement {
     if (userInitiated) {
       this._triggerHaptic();
     }
+  }
+
+  // A second tap on the active tab runs its active_tap_action (if any) through Home Assistant's action handler.
+  private _runActiveTapAction(index: number): void {
+    const action = this._config.tabs[index]?.active_tap_action;
+    if (!action || action.action === 'none') return;
+    this._triggerHaptic();
+    this.dispatchEvent(new CustomEvent('hass-action', {
+      bubbles: true,
+      composed: true,
+      detail: { config: { tap_action: action }, action: 'tap' },
+    }));
   }
 
   protected render(): TemplateResult {
